@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pocket spring calculator</title>
+<meta name="claude:search" content="Calculator for mattress pocket spring units. Enter mattress size or spring count and spring height to get wire, non-woven fabric and glue weights, with a top view of the spring layout.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#eef1f6;--card:#fff;--ink:#17264a;--mute:#5d6b86;--line:#d5dbe7;--spring:#e3a21a;--sel:#fdf0cf;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--card:#18223a;--ink:#e8edf8;--mute:#9aa7c2;--line:#2d3a58;--sel:#3d3418;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1626;--card:#18223a;--ink:#e8edf8;--mute:#9aa7c2;--line:#2d3a58;--sel:#3d3418;color-scheme:dark}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:2rem;font-stretch:118%;font-weight:800;line-height:1.15;margin:0 0 4px}
+h2{font-size:1.05rem;margin:0 0 12px}
+p{margin:0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;margin-top:20px}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+section,details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+label{font-size:.85rem;color:var(--mute);display:block}
+input{width:100%;min-width:0;font:600 1.15rem Archivo,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:9px 10px;margin-top:4px}
+input:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--spring);outline-offset:1px}
+button{font:inherit;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:-8px 0 18px}
+.big{font-size:2.8rem;font-weight:800;font-stretch:118%;line-height:1.1}
+.plan{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin:14px 0}
+.top{grid-column:2;text-align:center;font-weight:600}
+.side{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-weight:600}
+svg{width:100%;height:300px;display:block}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-size:.8rem;color:var(--mute);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+.total td{font-weight:800}
+#all tr{cursor:pointer}
+#all tr.on{background:var(--sel)}
+section.wide,details{margin-top:16px}
+summary{cursor:pointer;font-weight:700}
+td input{width:90px;font-size:1rem;padding:5px 8px;margin:0;text-align:right}
+#msg{color:var(--ink);font-weight:600;margin-top:8px}
+header{background:repeating-linear-gradient(90deg,#17264a 0 26px,#22386a 26px 29px);color:#fff;border-radius:14px;padding:26px 22px;border-bottom:6px solid var(--spring)}
+header p{color:#dbe3f5}
+section,details{box-shadow:0 6px 20px -14px #17264a}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:14px 0 8px;background:var(--line)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.views{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:12px;align-items:center}
+.views figure{margin:0;text-align:center;font-weight:600}
+@media (max-width:480px){.views{grid-template-columns:minmax(0,1fr)}}
+.key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.key div{border-top:4px solid;background:var(--bg);border-radius:6px;padding:8px;min-width:0}
+.key b{display:block;font-size:1.15rem}.key small{display:block;color:var(--mute);font-weight:400}
+.views{margin-top:16px}#dock{display:none}
+@media (max-width:760px){main{padding-bottom:90px}#dock{display:block;position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#17264a;color:#fff;font-weight:700;text-align:center;border-top:3px solid var(--spring)}}
+@media (max-width:480px){.key div{padding:6px}.key b{font-size:.95rem}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Pocket spring calculator</h1>
+<p>Type the mattress size or the number of springs. The other updates by itself.</p></header>
+<div class="grid">
+<section>
+<h2>Mattress size (inch)</h2>
+<div class="pair"><label>Width<input id="w" type="number" inputmode="decimal" min="1" max="500" step="any"></label><label>Length<input id="l" type="number" inputmode="decimal" min="1" max="500" step="any"></label></div>
+<h2>Number of springs</h2>
+<div class="pair"><label>In width<input id="sw" type="number" inputmode="numeric" min="1" max="200"></label><label>In length<input id="sl" type="number" inputmode="numeric" min="1" max="200"></label></div>
+<h2>Spring and order</h2>
+<div class="pair"><label>Spring height (mm)<input id="h" type="number" inputmode="decimal" min="1" step="any"></label><label>Spring diameter (mm)<input id="d" type="number" inputmode="decimal" min="20" max="200" step="any"></label></div>
+<div class="chips" id="chips" aria-label="Measured heights"></div>
+<div class="pair" style="margin:0"><label>Mattresses<input id="q" type="number" inputmode="numeric" min="1"></label><label>Wastage (%)<input id="x" type="number" inputmode="decimal" min="0" max="50" step="any"></label></div>
+</section>
+<section aria-live="polite">
+<p>Total material for this order</p>
+<div class="big" id="grand"></div>
+<p id="sum"></p>
+<div id="msg"></div>
+<div class="bar" id="bar"></div><div class="key" id="key"></div>
+<div class="views"><div class="plan"><div class="top" id="tw"></div><div class="side" id="tl"></div>
+<svg id="plan" role="img" aria-label="Top view of the spring layout" preserveAspectRatio="xMidYMid meet"><defs><pattern id="p" width="1" height="1" patternUnits="userSpaceOnUse"><circle cx=".5" cy=".5" r=".48" fill="#8fa3c8" fill-opacity=".28"/><circle cx=".5" cy=".5" r=".34" fill="none" stroke="#e3a21a" stroke-width=".13"/><circle cx=".5" cy=".5" r=".12" fill="#e3a21a"/></pattern></defs><rect id="r" x="0" y="0" fill="url(#p)"/><rect id="b" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke" rx=".5"/><rect id="mm" fill="none" stroke="#d64533" stroke-width="2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/></svg></div>
+<figure><svg id="side" viewBox="0 0 120 250" role="img" aria-label="Side view of one pocket spring"></svg><figcaption id="cap"></figcaption></figure></div>
+<div class="scroll"><table><thead><tr><th>Material</th><th>Per spring (g)</th><th>Per mattress (kg)</th><th id="th4">Whole order (kg)</th></tr></thead><tbody id="mat"></tbody></table></div>
+</section>
+</div>
+<section class="wide"><h2>All heights for this order (kg)</h2>
+<div class="scroll"><table><thead><tr><th>Height (mm)</th><th>Wire</th><th>Non-woven</th><th>Glue</th><th>Total</th></tr></thead><tbody id="all"></tbody></table></div></section>
+<details><summary>Change weights per spring (grams)</summary>
+<p>Changes are saved on this device only.</p>
+<div class="scroll"><table><thead><tr><th>Height (mm)</th><th>Wire</th><th>Non-woven</th><th>Glue</th></tr></thead><tbody id="rates"></tbody></table></div>
+<p style="margin-top:10px"><button id="reset">Restore original weights</button></p></details>
+<div id="dock"></div>
+</main>
+<script>
+const BASE=[[100,16,5.2,1],[110,17,5.2,1],[120,18,5.2,1],[130,18.5,5.25,1],[140,19.5,5.4,1],[145,23,5.5,1],[150,23,5.55,1],[160,24,5.6,1.25],[170,26,5.7,1.25],[180,28,5.8,1.25],[200,31,6,1.25],[220,32,6.35,1.25],[250,35,6.6,1.25]];
+const $=id=>document.getElementById(id);
+const copy=()=>BASE.map(r=>r.slice());
+let s={mode:'size',w:66,l:66,sw:26,sl:26,h:200,d:64.5,q:1,x:0},rows=copy();
+try{const v=JSON.parse(localStorage.getItem('psc'));if(v){Object.assign(s,v.s);if(v.rows&&v.rows.length===BASE.length)rows=v.rows;else if(v.rows&&v.rows.length===BASE.length-1)rows=[BASE[0].slice(),...v.rows]}}catch(e){}
+const f=(n,d=3)=>n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+function sync(){
+  if(s.mode==='size'){s.sw=Math.round(s.w*25.4/s.d);s.sl=Math.round(s.l*25.4/s.d)}
+  else{s.w=s.sw*s.d/25.4;s.l=s.sl*s.d/25.4}
+}
+function at(h){
+  if(h<rows[0][0]||h>rows[rows.length-1][0])return null;
+  let i=0;while(i<rows.length-2&&h>rows[i+1][0])i++;
+  const a=rows[i],b=rows[i+1],t=(h-a[0])/(b[0]-a[0]);
+  return{w:a[1]+t*(b[1]-a[1]),n:a[2]+t*(b[2]-a[2]),g:t===0?a[3]:b[3],est:t!==0&&t!==1}
+}
+const KEYS=['w','l','sw','sl','h','d','q','x'];
+const set=(id,o)=>{for(const k in o)$(id).setAttribute(k,o[k])};
+function coil(){
+  const H=Math.max(60,Math.min(250,s.h))*.86,y=236-H,N=6;let back='',front='';
+  const p=t=>(62+32*Math.cos(t)).toFixed(1)+' '+(y+12+(H-24)*t/(N*2*Math.PI)+7*Math.sin(t)).toFixed(1);
+  for(let i=0;i<N*24;i++){const a=i*Math.PI/12,b=(i+1)*Math.PI/12,g='M'+p(a)+'L'+p(b);Math.sin((a+b)/2)>0?front+=g:back+=g}
+  return`<rect x="20" y="${y}" width="84" height="${H}" rx="18" fill="#8fa3c8" fill-opacity=".22" stroke="#8fa3c8" stroke-width="2"/><path d="${back}" fill="none" stroke="#9c7019" stroke-width="3" stroke-linecap="round"/><path d="${front}" fill="none" stroke="#f0b02a" stroke-width="5" stroke-linecap="round"/><path d="M8 ${y}V${y+H}M3 ${y}H13M3 ${y+H}H13" fill="none" stroke="currentColor" stroke-width="1.5"/>`
+}
+function draw(typing){
+  for(const k of KEYS)if(k!==typing){$(k).value=Math.round(s[k]*100)/100;$(k).style.borderColor=''}
+  const n=s.sw*s.sl,m=at(s.h),cw=s.sw*s.d/25.4,cl=s.sl*s.d/25.4,mw=s.w*25.4/s.d,ml=s.l*25.4/s.d;
+  const off=s.mode==='size'&&(Math.abs(cw-s.w)>=.5||Math.abs(cl-s.l)>=.5);
+  $('plan').setAttribute('viewBox',`-.4 -.4 ${Math.max(s.sw,off?mw:0)+.8} ${Math.max(s.sl,off?ml:0)+.8}`);
+  set('r',{width:s.sw,height:s.sl});set('b',{x:-.15,y:-.15,width:s.sw+.3,height:s.sl+.3});
+  set('mm',{x:0,y:0,width:mw,height:ml,display:off?'inline':'none'});
+  $('side').innerHTML=coil();$('cap').textContent=`One spring, ${s.h} mm tall`;
+  $('tw').textContent=`${s.sw} springs wide (${f(cw,2)} inch)`;
+  $('tl').textContent=`${s.sl} springs long (${f(cl,2)} inch)`;
+  const order=n*s.q*(1+s.x/100),kg=g=>f(Math.round(g+1e-6)/1000),count=n.toLocaleString('en-IN');
+  $('sum').textContent=`${count} springs per mattress, ${s.q} ${s.q===1?'mattress':'mattresses'}${s.x?`, including ${s.x}% wastage`:''}`;
+  const notes=[];
+  if(!m)notes.push(`No weights for this height. Enter ${rows[0][0]} to ${rows[rows.length-1][0]} mm.`);
+  else if(s.h<110&&rows[0].every((v,i)=>v===BASE[0][i]))notes.push('The 100 mm weights are estimates. Enter your real weights below.');
+  else if(s.h>140&&s.h<145)notes.push('Wire weight jumps sharply between 140 and 145 mm, so this estimate is weak. Weigh a sample.');
+  else if(m.est)notes.push('Estimated between two measured heights. Weigh a sample before bulk production.');
+  if(off)notes.push(`The springs cover ${f(cw,2)} × ${f(cl,2)} inch, not exactly your ${+s.w.toFixed(2)} × ${+s.l.toFixed(2)} inch (red dashed line). Check this count with your production.`);
+  $('msg').textContent=notes.join(' ');
+  $('grand').textContent=m?kg(order*(m.w+m.n+m.g))+' kg':'No data';
+  $('dock').textContent=`${count} springs, ${$('grand').textContent}`;
+  const parts=m?[['Wire',m.w,'#4f6fae'],['Non-woven',m.n,'#2f9e8f'],['Glue',m.g,'#e3a21a']]:[];
+  $('bar').innerHTML=parts.map(p=>`<span style="flex:${p[1]};background:${p[2]}"></span>`).join('');
+  $('key').innerHTML=parts.map(p=>`<div style="border-color:${p[2]}">${p[0]}<b>${kg(order*p[1])} kg</b><small>${f(p[1],2)} g per spring</small></div>`).join('');
+  $('th4').textContent=s.x?'To buy (kg)':'Whole order (kg)';
+  const line=(name,g,c='')=>`<tr class="${c}"><td>${name}</td><td>${f(g,2)}</td><td>${kg(n*g)}</td><td>${kg(order*g)}</td></tr>`;
+  $('mat').innerHTML=m?line('Wire',m.w)+line('Non-woven',m.n)+line('Glue',m.g)+line('Total',m.w+m.n+m.g,'total'):'';
+  const tot=r=>r[1]+r[2]+r[3],top=Math.max(...rows.map(tot));
+  $('all').innerHTML=rows.map(r=>{const pc=(100*tot(r)/top).toFixed(1);return`<tr class="${r[0]===s.h?'on':''}" data-h="${r[0]}"><td><button aria-pressed="${r[0]===s.h}">${r[0]}</button>${r[0]===100&&r.every((v,i)=>v===BASE[0][i])?' estimate':''}</td><td>${kg(order*r[1])}</td><td>${kg(order*r[2])}</td><td>${kg(order*r[3])}</td><td style="background:linear-gradient(90deg,rgba(227,162,26,.3) ${pc}%,transparent ${pc}%)"><b>${kg(order*tot(r))}</b></td></tr>`}).join('');
+  for(const c of $('chips').children)c.setAttribute('aria-pressed',+c.textContent===s.h);
+  try{localStorage.setItem('psc',JSON.stringify({s,rows}))}catch(e){}
+}
+for(const k of KEYS){
+  $(k).addEventListener('input',e=>{
+    let v=parseFloat(e.target.value);
+    const max=+e.target.max||Infinity;
+    const ok=(k==='x'?v>=0:v>0)&&v<=max&&!(k==='d'&&v<20);
+    e.target.style.borderColor=ok?'':'#d64533';if(!ok)return;
+    if(k==='sw'||k==='sl'||k==='q')v=Math.max(1,Math.round(v));
+    if(k==='w'||k==='l')s.mode='size';
+    if(k==='sw'||k==='sl')s.mode='count';
+    s[k]=v;sync();draw(k)
+  });
+  $(k).addEventListener('change',()=>draw())
+}
+function pick(h){s.h=h;draw()}
+$('chips').innerHTML=BASE.map(r=>`<button>${r[0]}</button>`).join('');
+$('chips').onclick=e=>{if(e.target.tagName==='BUTTON')pick(+e.target.textContent)};
+$('all').onclick=e=>{const t=e.target.closest('tr');if(t)pick(+t.dataset.h)};
+function weights(){$('rates').innerHTML=rows.map((r,i)=>`<tr><td>${r[0]}</td>${[1,2,3].map(j=>`<td><input type="number" step="any" min="0" data-i="${i}" data-j="${j}" value="${r[j]}" aria-label="${['','Wire','Non-woven','Glue'][j]} at ${r[0]} mm"></td>`).join('')}</tr>`).join('')}
+$('rates').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>=0){rows[e.target.dataset.i][e.target.dataset.j]=v;draw()}});
+$('reset').onclick=()=>{rows=copy();weights();draw()};
+weights();sync();draw();
+</script>
+</body>
+</html>
